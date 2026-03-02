@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning, SHANEEE 🌅</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to top,#ffdde1,#ee9ca7);
+}
+
+/* Scenes */
+.scene{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    box-sizing:border-box;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+.active{
+    opacity:1;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    margin-bottom:20px;
+    color:#4a2c2a;
+}
+
+p{
+    font-size:20px;
+    max-width:600px;
+    line-height:1.7;
+    color:#4a2c2a;
+}
+
+/* Sun */
+.sun{
+    position:absolute;
+    bottom:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    width:250px;
+    height:250px;
+    background:radial-gradient(circle,#fff5c3 0%,#ffd6a5 60%,transparent 70%);
+    border-radius:50%;
+    animation:rise 20s ease forwards;
+}
+@keyframes rise{
+    to{bottom:35%;}
+}
+
+/* Clouds */
+.cloud{
+    position:absolute;
+    width:220px;
+    height:70px;
+    background:white;
+    border-radius:50px;
+    opacity:0.5;
+    animation:moveCloud 90s linear infinite;
+}
+.cloud:before,.cloud:after{
+    content:"";
+    position:absolute;
+    background:white;
+    width:120px;
+    height:90px;
+    border-radius:50%;
+    top:-35px;
+}
+.cloud:before{left:25px;}
+.cloud:after{right:25px;}
+
+@keyframes moveCloud{
+    from{transform:translateX(-300px);}
+    to{transform:translateX(120vw);}
+}
+
+/* Petals */
+.petal{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#ffc1cc;
+    border-radius:50%;
+    opacity:0.7;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh) rotate(0deg);}
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Final glow */
+.glow{
+    font-size:26px;
+    margin-top:25px;
+    animation:heartbeat 2.5s infinite;
+}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+</style>
+</head>
+<body>
+
+<!-- Soft Piano -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sun"></div>
+
+<div class="cloud" style="top:20%; animation-duration:100s;"></div>
+<div class="cloud" style="top:45%; animation-duration:120s;"></div>
+
+<!-- Scene 1 -->
+<div class="scene active" id="scene1">
+    <div>
+        <h1>Good Morning, SHANEEE 🌅</h1>
+        <p>
+            Aaj ki subah thodi aur naram hai…  
+            jaise hawa bhi dheere chal rahi ho.
+        </p>
+    </div>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene" id="scene2">
+    <div>
+        <p>
+            Shayad isliye…  
+            kyunki meri zindagi me tum ho.  
+            Aur jab tum ho,  
+            toh har din thoda zyada roshan lagta hai.
+        </p>
+    </div>
+</div>
+
+<!-- Scene 3 -->
+<div class="scene" id="scene3">
+    <div>
+        <p>
+            Tum meri addat nahi ho.  
+            Tum mera sukoon ho.  
+            Tum meri kahani ka ek hissa nahi…  
+            tum meri poori kahani ho.
+        </p>
+    </div>
+</div>
+
+<!-- Scene 4 Final -->
+<div class="scene" id="scene4">
+    <div>
+        <p>
+            SHANEEE…  
+            main tumhe har din choose karta hoon.  
+            Shor ke beech shanti ki tarah.  
+            andhere ke beech roshni ki tarah.  
+        </p>
+        <div class="glow">🌸 I choose you. Every morning. 🌸</div>
+    </div>
+</div>
+
+<script>
+const scenes = document.querySelectorAll(".scene");
+let current = 0;
+
+setInterval(() => {
+    scenes[current].classList.remove("active");
+    current++;
+    if(current >= scenes.length) current = scenes.length-1;
+    scenes[current].classList.add("active");
+}, 6000);
+
+/* Petals */
+function createPetal(){
+    const p = document.createElement("div");
+    p.classList.add("petal");
+    p.style.left = Math.random()*100+"vw";
+    p.style.animationDuration = (Math.random()*6+6)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>{p.remove();},9000);
+}
+setInterval(createPetal,500);
+</script>
+
+</body>
+</html>
